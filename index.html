@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Preguntas · PROINVERSIÓN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  /* Tres modos: dentro de Apps Script usa google.script.run; publicado en GitHub Pages lee config.js
+     con la URL de la API (QA_API_URL); sin esa URL (prueba local) carga el modo demo. */
+  var QA_EN_APPS_SCRIPT = !!(window.google && google.script && google.script.run);
+  if (!QA_EN_APPS_SCRIPT) document.write('<script src="config.js"><\/script>');
+</script>
+<script>
+  var QA_MODO = QA_EN_APPS_SCRIPT ? 'appsscript' : (window.QA_API_URL && /^https:\/\/script\.google\.com\//.test(window.QA_API_URL) ? 'github' : 'demo');
+  if (QA_MODO === 'demo') document.write('<script src="../demo/demo.js"><\/script>');
+</script>
+<style>
+  :root {
+    --rojo: #C3261F; --rojo-osc: #A4161A; --accent: #E1261D;
+    --gris: #575756; --gris-claro: #9FA1A2; --linea: #D3D3D3; --fondo: #F3F4F3;
+    --tinta: #161A1D;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Poppins, "Segoe UI", system-ui, sans-serif;
+    color: var(--gris); background: var(--fondo);
+    min-height: 100vh; display: flex; flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  .demo { background: #161A1D; color: #fff; font-size: 13px; text-align: center; padding: 6px 12px; }
+  .barra {
+    background: #fff; display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; border-bottom: 1px solid #E3E5E4;
+  }
+  .logo svg { height: 34px; width: auto; display: block; }
+  .lang {
+    font: 600 14px/1 Poppins, sans-serif; color: var(--rojo); background: #fff;
+    border: 2px solid var(--rojo); border-radius: 999px; padding: 8px 14px; cursor: pointer;
+    min-width: 52px;
+  }
+  .lang:focus-visible, .btn:focus-visible, .btn-sec:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  main { flex: 1; width: 100%; max-width: 620px; margin: 0 auto; padding: 0 16px 32px; }
+
+  .hero {
+    position: relative; overflow: hidden; background: var(--rojo); color: #fff;
+    margin: 0 -16px; padding: 26px 20px 28px;
+  }
+  .hero .accent { position: absolute; top: 0; right: -70px; height: 100%; width: auto; }
+  .hero .accent polygon { fill: #fff; opacity: .13; }
+  .hero > *:not(.accent) { position: relative; }
+  .eyebrow {
+    margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: #fff; opacity: .9;
+  }
+  h1 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 700; color: #fff; }
+  .sub { margin: 6px 0 0; font-size: 16px; line-height: 1.4; font-weight: 500; color: #fff; }
+  .fecha { margin: 12px 0 0; font-size: 14px; color: #fff; opacity: .9; }
+
+  .tarjeta {
+    background: #fff; border-radius: 14px; margin-top: 18px; padding: 22px 20px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.05);
+  }
+  label { display: block; font-size: 18px; font-weight: 600; color: var(--tinta); }
+  .ayuda { margin: 6px 0 14px; font-size: 14px; line-height: 1.5; }
+  textarea {
+    width: 100%; min-height: 150px; resize: vertical;
+    font: 17px/1.5 Poppins, "Segoe UI", sans-serif; color: var(--tinta);
+    border: 1.5px solid var(--linea); border-radius: 10px; padding: 12px 14px; background: #fff;
+  }
+  textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(225,38,29,.15); }
+  .cont { text-align: right; font-size: 13px; margin-top: 6px; color: var(--gris-claro); }
+  .cont.limite { color: var(--rojo); font-weight: 600; }
+  .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .msg { min-height: 1.4em; margin: 10px 0 0; font-size: 14px; color: var(--rojo); }
+  .btn {
+    width: 100%; margin-top: 8px; border: 0; border-radius: 10px; cursor: pointer;
+    background: var(--rojo); color: #fff; font: 600 17px/1 Poppins, sans-serif; padding: 16px;
+  }
+  .btn:hover { background: var(--rojo-osc); }
+  .btn:disabled { background: var(--gris-claro); cursor: default; }
+  .btn-sec {
+    margin-top: 18px; border: 2px solid var(--rojo); border-radius: 10px; cursor: pointer;
+    background: #fff; color: var(--rojo); font: 600 16px/1 Poppins, sans-serif; padding: 14px 20px;
+  }
+  .centro { text-align: center; }
+  .icono { width: 64px; height: 64px; margin: 6px auto 12px; display: block; }
+  h2 { margin: 0 0 8px; font-size: 22px; color: var(--tinta); }
+  .centro p { margin: 0; font-size: 15px; line-height: 1.5; }
+  footer { text-align: center; font-size: 12px; color: var(--gris-claro); padding: 18px; }
+  [hidden] { display: none !important; }
+  @media (min-width: 640px) {
+    .hero { margin: 18px 0 0; border-radius: 14px; padding: 30px 28px 32px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.05); }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden>MODO DEMO · datos de «Ejemplo» guardados solo en este navegador</div>
+
+<header class="barra">
+  <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="77.085 186.558 687.719 222.16" role="img" aria-label="PROINVERSI&#211;N"><path fill="#575756" fill-rule="nonzero" d="M102.113 241.099 L86.179 241.099 L86.179 194.187 L102.113 194.187 C127.249 194.187 134.634 195.997 134.634 217.967 C134.634 240.065 127.249 241.099 102.113 241.099 M102.503 187.855 C97.191 187.855 87.604 187.983 80.217 188.372 C79.312 188.372 78.923 188.63 78.923 189.534 L78.923 283.101 C78.923 284.005 79.312 284.264 80.217 284.264 L84.883 284.264 C85.789 284.264 86.179 284.005 86.179 283.101 L86.179 247.561 L102.503 247.561 C132.172 247.561 141.76 245.494 141.76 217.837 C141.76 190.568 132.172 187.855 102.503 187.855"/><path fill="#575756" fill-rule="nonzero" d="M182.571 241.099 L166.636 241.099 L166.636 194.187 L182.571 194.187 C207.708 194.187 215.092 195.997 215.092 217.967 C215.092 240.065 207.708 241.099 182.571 241.099 M222.607 282.713 L199.934 246.916 C216.518 245.235 222.218 239.29 222.218 217.837 C222.218 190.568 212.631 187.855 182.961 187.855 C177.65 187.855 168.062 187.983 160.676 188.372 C159.77 188.372 159.379 188.63 159.379 189.534 L159.379 283.101 C159.379 284.005 159.77 284.264 160.676 284.264 L165.341 284.264 C166.247 284.264 166.636 284.005 166.636 283.101 L166.636 247.561 L192.031 247.561 L214.317 282.584 C215.092 283.747 215.609 284.264 217.295 284.264 L221.7 284.264 C222.867 284.264 223.126 283.489 222.607 282.713"/><path fill="#575756" fill-rule="nonzero" d="M275.34 278.578 C250.075 278.578 245.151 269.274 245.151 236.577 C245.151 203.88 250.075 194.187 275.34 194.187 C300.604 194.187 305.528 203.88 305.528 236.577 C305.528 269.274 300.604 278.578 275.34 278.578 M275.34 187.855 C244.892 187.855 238.026 199.098 238.026 236.577 C238.026 274.055 244.892 284.911 275.34 284.911 C305.787 284.911 312.784 274.055 312.784 236.577 C312.784 199.098 305.787 187.855 275.34 187.855"/><path fill="#575756" fill-rule="evenodd" d="M750.165 309.206 C748.869 309.206 748.221 309.852 748.221 311.145 L748.221 378.219 L704.3 313.213 C702.226 310.112 701.449 309.336 696.525 309.206 L685.772 309.206 C684.476 309.206 683.828 309.852 683.828 311.145 L683.828 406.006 C683.828 407.425 684.476 408.071 685.772 408.071 L698.599 408.071 C699.893 408.071 700.543 407.425 700.543 406.006 L700.543 335.571 L747.444 405.23 C748.998 407.554 750.424 408.071 752.886 408.071 L762.862 408.071 C764.156 408.071 764.805 407.425 764.805 406.006 L764.805 311.145 C764.805 309.852 764.156 309.206 762.862 309.206 Z M626.43 323.034 C646.643 323.034 650.401 331.306 650.401 358.832 C650.401 386.102 646.643 394.245 626.43 394.245 C606.219 394.245 602.591 386.102 602.591 358.832 C602.591 331.306 606.219 323.034 626.43 323.034 M626.43 308.56 C594.171 308.56 585.748 320.062 585.748 358.832 C585.748 397.345 594.171 408.718 626.43 408.718 C658.823 408.718 667.114 397.345 667.114 358.832 C667.114 320.062 658.823 308.56 626.43 308.56 M554.396 309.206 C553.099 309.206 552.451 309.852 552.451 311.145 L552.451 406.006 C552.451 407.425 553.099 408.071 554.396 408.071 L567.091 408.071 C568.388 408.071 569.037 407.425 569.037 406.006 L569.037 311.145 C569.037 309.852 568.388 309.206 567.091 309.206 Z M504.773 308.56 C484.171 308.56 469.791 312.567 469.791 331.952 L469.791 334.924 C469.791 347.332 473.029 355.086 483.524 358.963 L511.509 369.948 C518.895 372.919 521.097 376.409 521.097 382.354 L521.097 384.55 C521.097 391.4 516.303 394.245 506.716 394.245 L470.568 394.245 C469.143 394.245 468.494 394.889 468.494 396.311 L468.494 404.065 C468.494 405.487 469.011 406.133 470.309 406.391 C481.839 408.071 492.075 408.718 502.182 408.718 C522.523 408.718 537.81 404.584 537.81 385.196 L537.81 381.19 C537.81 368.655 533.665 361.934 521.485 357.023 L495.185 346.555 C488.317 343.712 486.503 340.481 486.503 335.053 L486.503 332.986 C486.503 326.137 491.298 323.034 501.016 323.034 L530.944 323.034 C532.239 323.034 532.888 322.259 532.888 320.838 L532.888 312.825 C532.888 311.662 532.369 311.015 530.814 310.757 C520.578 309.206 515.526 308.56 504.773 308.56 M416.799 323.034 C435.196 323.034 439.99 325.749 439.99 341.127 C439.99 356.894 435.196 358.446 416.799 358.446 L402.158 358.446 L402.158 323.034 Z M418.354 308.56 C409.414 308.56 397.754 308.819 387.389 309.594 C385.832 309.723 385.446 309.982 385.446 311.404 L385.446 406.133 C385.446 407.684 385.832 408.071 387.389 408.071 L400.215 408.071 C401.77 408.071 402.158 407.684 402.158 406.133 L402.158 371.757 L417.965 371.627 L439.343 405.23 C440.639 407.167 441.545 408.071 444.526 408.071 L456.575 408.071 C458.518 408.071 459.166 406.908 458.13 405.487 L436.234 370.592 C451.392 368.267 456.834 360.901 456.834 340.739 C456.834 314.505 447.118 308.56 418.354 308.56 M304.599 309.206 C303.302 309.206 302.655 309.852 302.655 311.145 L302.655 406.133 C302.655 407.425 303.302 408.071 304.599 408.071 L367.307 408.071 C368.601 408.071 369.379 407.425 369.379 406.133 L369.379 395.535 C369.379 394.245 368.601 393.599 367.307 393.599 L319.369 393.599 L319.369 366.717 L363.159 366.717 C364.456 366.717 365.102 366.07 365.102 364.778 L365.102 354.568 C365.102 353.276 364.456 352.63 363.159 352.63 L319.369 352.63 L319.369 323.681 L367.307 323.681 C368.601 323.681 369.379 323.034 369.379 321.742 L369.379 311.145 C369.379 309.852 368.601 309.206 367.307 309.206 Z M208.721 309.206 C207.297 309.206 206.779 309.594 207.166 311.273 L229.322 393.467 C233.08 407.167 235.023 408.718 248.498 408.718 C262.879 408.718 264.693 407.038 268.19 393.467 L289.699 311.273 C290.087 309.594 289.57 309.206 288.143 309.206 L274.929 309.206 C273.762 309.206 273.633 309.594 273.243 311.273 L252.902 389.461 C251.737 393.984 251.219 394.889 248.498 394.889 C246.294 394.889 245.906 393.984 244.611 389.461 L223.621 311.273 C223.233 309.594 223.103 309.206 221.938 309.206 Z M179.959 309.206 C178.664 309.206 178.016 309.852 178.016 311.145 L178.016 378.219 L134.093 313.213 C132.019 310.112 131.243 309.336 126.319 309.206 L115.567 309.206 C114.271 309.206 113.622 309.852 113.622 311.145 L113.622 406.006 C113.622 407.425 114.271 408.071 115.567 408.071 L128.392 408.071 C129.689 408.071 130.336 407.425 130.336 406.006 L130.336 335.571 L177.237 405.23 C178.793 407.554 180.217 408.071 182.68 408.071 L192.656 408.071 C193.951 408.071 194.599 407.425 194.599 406.006 L194.599 311.145 C194.599 309.852 193.951 309.206 192.656 309.206 Z M79.029 309.206 C77.733 309.206 77.086 309.852 77.086 311.145 L77.086 406.006 C77.086 407.425 77.733 408.071 79.029 408.071 L91.727 408.071 C93.022 408.071 93.67 407.425 93.67 406.006 L93.67 311.145 C93.67 309.852 93.022 309.206 91.727 309.206 Z"/><path fill="#E1261D" fill-rule="evenodd" d="M726.216 186.558 L659.95 186.558 L593.558 283.599 L659.824 283.599 Z"/></svg></div>
+  <button id="lang" class="lang" type="button" aria-label="Cambiar idioma">EN</button>
+</header>
+
+<main>
+  <section class="hero">
+    <svg class="accent" viewBox="0 0 132.7 97" aria-hidden="true"><polygon points="66.4,0 132.7,0 66.3,97 0,97"/></svg>
+    <p class="eyebrow" data-i="eyebrow"></p>
+    <h1 id="t1"></h1>
+    <p id="t2" class="sub"></p>
+    <p id="fecha" class="fecha"></p>
+  </section>
+
+  <section id="vista-form" class="tarjeta">
+    <form id="f" novalidate>
+      <label for="q" data-i="label"></label>
+      <p class="ayuda" data-i="ayuda"></p>
+      <textarea id="q" maxlength="300" rows="5"></textarea>
+      <div id="cont" class="cont">0 / 300</div>
+      <input type="text" id="web" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p id="msg" class="msg" role="alert"></p>
+      <button id="enviar" class="btn" type="submit" data-i="enviar"></button>
+    </form>
+  </section>
+
+  <section id="vista-ok" class="tarjeta centro" hidden>
+    <svg class="icono" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#C3261F"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 data-i="okTitulo"></h2>
+    <p data-i="okTexto"></p>
+    <button id="otra" class="btn-sec" type="button" data-i="otra"></button>
+  </section>
+
+  <section id="vista-cerrada" class="tarjeta centro" hidden>
+    <h2 data-i="cerradaTitulo"></h2>
+    <p data-i="cerradaTexto"></p>
+  </section>
+</main>
+
+<footer>PROINVERSIÓN · Agencia de Promoción de la Inversión Privada</footer>
+
+<script>
+(function () {
+  var MAX = 300, ESPERA = 30;
+  var TXT = {
+    es: {
+      eyebrow: 'Preguntas del público', label: 'Escribe tu pregunta',
+      ayuda: 'Tu pregunta es anónima. El equipo técnico elegirá las que se leerán durante el bloque de preguntas.',
+      placeholder: 'Escribe aquí tu pregunta…', enviar: 'Enviar pregunta', enviando: 'Enviando…',
+      okTitulo: '¡Pregunta recibida!', okTexto: 'Gracias por participar.', otra: 'Enviar otra pregunta',
+      cerradaTitulo: 'Recepción cerrada', cerradaTexto: 'Ya no se reciben preguntas en esta sesión. Gracias por participar.',
+      corta: 'Escribe una pregunta un poco más completa.',
+      espera: 'Podrás enviar otra pregunta en {s} s.',
+      error: 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.',
+      llena: 'No se pueden recibir más preguntas en este momento.',
+      otroIdioma: 'EN', otroIdiomaNombre: 'Switch to English'
+    },
+    en: {
+      eyebrow: 'Audience questions', label: 'Write your question',
+      ayuda: 'Your question is anonymous. The technical team will choose the ones read during the Q&A block.',
+      placeholder: 'Type your question here…', enviar: 'Send question', enviando: 'Sending…',
+      okTitulo: 'Question received!', okTexto: 'Thank you for taking part.', otra: 'Send another question',
+      cerradaTitulo: 'Questions closed', cerradaTexto: 'Questions are no longer being accepted for this session. Thank you for taking part.',
+      corta: 'Please write a slightly more complete question.',
+      espera: 'You can send another question in {s} s.',
+      error: 'The question could not be sent. Check your connection and try again.',
+      llena: 'No more questions can be received right now.',
+      otroIdioma: 'ES', otroIdiomaNombre: 'Cambiar a español'
+    }
+  };
+  var evento = {
+    tituloEs: 'Sesión Informativa – Asistencia Técnica para las Líneas 3 y 4 del Metro de Lima y Callao',
+    tituloEn: 'Information Session – Technical Assistance for Lines 3 and 4 of the Lima and Callao Metro',
+    fechaEs: '14 de diciembre de 2026', fechaEn: 'December 14, 2026', abierta: true
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var guardado = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  var idioma = guardado('qa-idioma') === 'en' ? 'en' : 'es';
+  var dispositivo = guardado('qa-dispositivo');
+  if (!dispositivo) { dispositivo = Math.random().toString(36).slice(2) + Date.now().toString(36); guardado('qa-dispositivo', dispositivo); }
+
+  function api(fn) {
+    var args = [].slice.call(arguments, 1);
+    if (QA_MODO === 'appsscript') {
+      return new Promise(function (ok, mal) {
+        var r = google.script.run.withSuccessHandler(ok).withFailureHandler(mal);
+        r[fn].apply(r, args);
+      });
+    }
+    if (QA_MODO === 'github') {
+      return fetch(window.QA_API_URL, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }) })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (j) { if (!j.ok) throw new Error(j.error || 'Error del servidor'); return j.data; });
+    }
+    if (!window.DemoAPI) return Promise.reject(new Error('Falta configurar QA_API_URL en config.js'));
+    return window.DemoAPI[fn].apply(null, args);
+  }
+  if (QA_MODO === 'demo' && window.DemoAPI) $('demo').hidden = false;
+
+  function pintar() {
+    var t = TXT[idioma];
+    document.documentElement.lang = idioma;
+    [].forEach.call(document.querySelectorAll('[data-i]'), function (el) { el.textContent = t[el.getAttribute('data-i')]; });
+    $('q').placeholder = t.placeholder;
+    $('lang').textContent = t.otroIdioma;
+    $('lang').setAttribute('aria-label', t.otroIdiomaNombre);
+    var titulo = idioma === 'en' ? evento.tituloEn : evento.tituloEs;
+    var partes = titulo.split(/\s+[–—-]\s+/);
+    $('t1').textContent = partes[0];
+    $('t2').textContent = partes.slice(1).join(' – ');
+    $('t2').hidden = partes.length < 2;
+    $('fecha').textContent = idioma === 'en' ? evento.fechaEn : evento.fechaEs;
+    mostrarEstado();
+    actualizarEspera();
+  }
+
+  function mostrarEstado() {
+    var cerrada = !evento.abierta;
+    $('vista-cerrada').hidden = !cerrada;
+    if (cerrada) { $('vista-form').hidden = true; $('vista-ok').hidden = true; }
+    else if ($('vista-ok').hidden) $('vista-form').hidden = false;
+  }
+
+  /* Contador de caracteres */
+  $('q').addEventListener('input', function () {
+    var n = $('q').value.length;
+    $('cont').textContent = n + ' / ' + MAX;
+    $('cont').classList.toggle('limite', n >= MAX);
+    if ($('msg').dataset.tipo === 'corta') $('msg').textContent = '';
+  });
+
+  /* Espera entre preguntas del mismo dispositivo */
+  var reloj = null;
+  function segundosEspera() {
+    var ultimo = Number(guardado('qa-ultimo') || 0);
+    return Math.max(0, Math.ceil((ultimo + ESPERA * 1000 - Date.now()) / 1000));
+  }
+  function actualizarEspera() {
+    var s = segundosEspera();
+    var enviando = $('enviar').dataset.enviando === '1';
+    $('enviar').disabled = s > 0 || enviando;
+    if (s > 0) {
+      $('msg').dataset.tipo = 'espera';
+      $('msg').textContent = TXT[idioma].espera.replace('{s}', s);
+      if (!reloj) reloj = setInterval(actualizarEspera, 1000);
+    } else {
+      if ($('msg').dataset.tipo === 'espera') { $('msg').textContent = ''; $('msg').dataset.tipo = ''; }
+      if (reloj) { clearInterval(reloj); reloj = null; }
+    }
+  }
+
+  function aviso(tipo) { $('msg').dataset.tipo = tipo; $('msg').textContent = TXT[idioma][tipo]; }
+
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (segundosEspera() > 0) return actualizarEspera();
+    var texto = $('q').value.trim();
+    if (texto.length < 5) { aviso('corta'); $('q').focus(); return; }
+    var btn = $('enviar');
+    btn.dataset.enviando = '1'; btn.disabled = true; btn.textContent = TXT[idioma].enviando;
+    api('enviarPregunta', { texto: texto, idioma: idioma, dispositivo: dispositivo, web: $('web').value })
+      .then(function (r) {
+        if (r && r.ok) {
+          guardado('qa-ultimo', String(Date.now()));
+          $('q').value = ''; $('cont').textContent = '0 / ' + MAX; $('msg').textContent = '';
+          $('vista-form').hidden = true; $('vista-ok').hidden = false;
+          $('otra').focus();
+        } else if (r && r.motivo === 'cerrada') {
+          evento.abierta = false; mostrarEstado();
+        } else if (r && r.motivo === 'espera') {
+          guardado('qa-ultimo', String(Date.now())); actualizarEspera();
+        } else {
+          aviso(r && TXT[idioma][r.motivo] ? r.motivo : 'error');
+        }
+      })
+      .catch(function () { aviso('error'); })
+      .then(function () {
+        btn.dataset.enviando = ''; btn.textContent = TXT[idioma].enviar; actualizarEspera();
+      });
+  });
+
+  $('otra').addEventListener('click', function () {
+    $('vista-ok').hidden = true; $('vista-form').hidden = false; actualizarEspera(); $('q').focus();
+  });
+
+  $('lang').addEventListener('click', function () {
+    idioma = idioma === 'es' ? 'en' : 'es';
+    guardado('qa-idioma', idioma);
+    pintar();
+  });
+
+  pintar();
+  api('estadoPublico').then(function (r) { if (r) { evento = r; pintar(); } }).catch(function () {});
+})();
+</script>
+</body>
+</html>
